@@ -112,6 +112,14 @@
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
             </worldline_redirect_payment_5100>
+            <worldline_redirect_payment_123>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterDankort\Virtual</model>
+                <active>0</active>
+                <title>Dankort</title>
+                <sort_order>85</sort_order>
+                <allowspecific>0</allowspecific>
+                <allow_specific_currency>0</allow_specific_currency>
+            </worldline_redirect_payment_123>
             <worldline_redirect_payment_132>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterDinersClub\Virtual</model>
                 <title>Diners Club</title>
@@ -123,6 +131,14 @@
                 <model>Worldline\RedirectPayment\Model\Method\Vault\DinersClub\Virtual</model>
                 <group>worldline_group</group>
             </worldline_redirect_payment_132_vault>
+            <worldline_redirect_payment_128>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterDiscover\Virtual</model>
+                <active>0</active>
+                <title>Discover</title>
+                <sort_order>95</sort_order>
+                <allowspecific>0</allowspecific>
+                <allow_specific_currency>0</allow_specific_currency>
+            </worldline_redirect_payment_128>
             <worldline_redirect_payment_5406>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterEPS\Virtual</model>
                 <title>EPS</title>
@@ -158,6 +174,14 @@
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
             </worldline_redirect_payment_3112>
+            <worldline_redirect_payment_5410>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterIn3\Virtual</model>
+                <active>0</active>
+                <title>in3</title>
+                <sort_order>145</sort_order>
+                <allowspecific>0</allowspecific>
+                <allow_specific_currency>0</allow_specific_currency>
+            </worldline_redirect_payment_5410>
             <worldline_redirect_payment_5700>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterIntersolve\Virtual</model>
                 <title>Intersolve</title>
@@ -331,6 +355,13 @@
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
             </worldline_redirect_payment_5407>
+            <worldline_redirect_payment_5908>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterMbWay\Virtual</model>
+                <title>MB Way</title>
+                <sort_order>390</sort_order>
+                <allowspecific>0</allowspecific>
+                <allow_specific_currency>0</allow_specific_currency>
+            </worldline_redirect_payment_5908>
             <worldline_redirect_payment_56>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterUpi\Virtual</model>
                 <title>Union Pay International</title>

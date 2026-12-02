@@ -128,12 +128,15 @@
                 <include path="Worldline_RedirectPayment::system/carte_bancaire.xml"/>
                 <include path="Worldline_RedirectPayment::system/cheque_vacances_connect.xml"/>
                 <include path="Worldline_RedirectPayment::system/cpay.xml"/>
+                <include path="Worldline_RedirectPayment::system/dankort.xml"/>
                 <include path="Worldline_RedirectPayment::system/diners_club.xml"/>
+                <include path="Worldline_RedirectPayment::system/discover.xml"/>
                 <include path="Worldline_RedirectPayment::system/eps.xml"/>
                 <include path="Worldline_RedirectPayment::system/giftcard_limonetik.xml"/>
                 <include path="Worldline_RedirectPayment::system/google_pay.xml"/>
                 <include path="Worldline_RedirectPayment::system/ideal.xml"/>
                 <include path="Worldline_RedirectPayment::system/illicado.xml"/>
+                <include path="Worldline_RedirectPayment::system/in3.xml"/>
                 <include path="Worldline_RedirectPayment::system/intersolve.xml"/>
                 <include path="Worldline_RedirectPayment::system/jcb.xml"/>
                 <include path="Worldline_RedirectPayment::system/klarna_bank_transfer.xml"/>
@@ -143,6 +146,7 @@
                 <include path="Worldline_RedirectPayment::system/klarna_pay_now.xml"/>
                 <include path="Worldline_RedirectPayment::system/maestro.xml"/>
                 <include path="Worldline_RedirectPayment::system/mastercard.xml"/>
+                <include path="Worldline_RedirectPayment::system/mbway.xml"/>
                 <include path="Worldline_RedirectPayment::system/mealvouchers.xml"/>
                 <include path="Worldline_RedirectPayment::system/multibanco.xml"/>
                 <include path="Worldline_RedirectPayment::system/oney3x-4x.xml"/>

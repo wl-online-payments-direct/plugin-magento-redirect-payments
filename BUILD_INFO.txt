@@ -1,1 +1,1 @@
-Built from Worldline-Plugins/plugin-magento-redirect-payments-PRE-RELEASE@1.61.0 on Thu Nov 19 15:20:17 UTC 2026
+Built from Worldline-Plugins/plugin-magento-redirect-payments-PRE-RELEASE@1.62.0 on Wed Dec  2 15:06:08 UTC 2026

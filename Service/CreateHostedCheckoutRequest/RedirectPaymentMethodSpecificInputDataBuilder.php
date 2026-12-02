@@ -103,7 +103,8 @@ class RedirectPaymentMethodSpecificInputDataBuilder
                 || $payProductId === PaymentProductsDetailsInterface::CHEQUE_VACANCES_CONNECT_PRODUCT_ID
                 || $payProductId === PaymentProductsDetailsInterface::PLEDG_PRODUCT_ID
                 || $payProductId === PaymentProductsDetailsInterface::LINXO_CONNECT_PRODUCT_ID
-                || $payProductId === PaymentProductsDetailsInterface::ILLICADO_PRODUCT_ID)
+                || $payProductId === PaymentProductsDetailsInterface::ILLICADO_PRODUCT_ID
+                || $payProductId === PaymentProductsDetailsInterface::IN3_PRODUCT_ID)
         ) {
             $redirectPaymentMethodSpecificInput->setRequiresApproval(false);
         } else {
