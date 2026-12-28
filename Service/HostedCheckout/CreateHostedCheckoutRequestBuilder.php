@@ -13,6 +13,7 @@ use Worldline\PaymentCore\Api\Ui\PaymentProductsProviderInterface;
 use Worldline\RedirectPayment\Gateway\Config\Config;
 use Worldline\RedirectPayment\Service\CreateHostedCheckoutRequest\CardPaymentMethodSIDBuilder;
 use Worldline\RedirectPayment\Service\CreateHostedCheckoutRequest\MobilePaymentMethodSpecificInputDataBuilder;
+use Worldline\RedirectPayment\Service\CreateHostedCheckoutRequest\OneyOrderDataBuilder;
 use Worldline\RedirectPayment\Service\CreateHostedCheckoutRequest\RedirectPaymentMethodSpecificInputDataBuilder;
 use Worldline\RedirectPayment\Service\CreateHostedCheckoutRequest\SepaDirectDebitSIBuilder;
 use Worldline\RedirectPayment\Service\CreateHostedCheckoutRequest\SpecificInputDataBuilder;
@@ -74,6 +75,11 @@ class CreateHostedCheckoutRequestBuilder
      */
     private $feedbacksDataBuilder;
 
+    /**
+     * @var OneyOrderDataBuilder
+     */
+    private $oneyOrderDataBuilder;
+
     public function __construct(
         Config $config,
         CreateHostedCheckoutRequestFactory $createHostedCheckoutRequestFactory,
@@ -84,7 +90,8 @@ class CreateHostedCheckoutRequestBuilder
         CardPaymentMethodSIDBuilder $cardPaymentMethodSIDBuilder,
         MobilePaymentMethodSpecificInputDataBuilder $mobilePaymentMethodSpecificInputDataBuilder,
         SepaDirectDebitSIBuilder $sepaDirectDebitPaymentMethodSpecificInputBuilder,
-        FeedbacksDataBuilderInterface $feedbacksDataBuilder
+        FeedbacksDataBuilderInterface $feedbacksDataBuilder,
+        OneyOrderDataBuilder $oneyOrderDataBuilder
     ) {
         $this->config = $config;
         $this->createHostedCheckoutRequestFactory = $createHostedCheckoutRequestFactory;
@@ -96,6 +103,7 @@ class CreateHostedCheckoutRequestBuilder
         $this->mobilePaymentMethodSpecificInputDataBuilder = $mobilePaymentMethodSpecificInputDataBuilder;
         $this->sepaDirectDebitPaymentMethodSpecificInputBuilder = $sepaDirectDebitPaymentMethodSpecificInputBuilder;
         $this->feedbacksDataBuilder = $feedbacksDataBuilder;
+        $this->oneyOrderDataBuilder = $oneyOrderDataBuilder;
     }
 
     /**
@@ -109,6 +117,9 @@ class CreateHostedCheckoutRequestBuilder
 
         $createHostedCheckoutRequest = $this->createHostedCheckoutRequestFactory->create();
         $createHostedCheckoutRequest->setOrder($this->orderDataBuilder->build($quote));
+        if ($this->config->isOneyPaymentProduct($payProductId)) {
+            $this->oneyOrderDataBuilder->build($createHostedCheckoutRequest->getOrder(), $quote);
+        }
 
         $this->handleBankTransfer($createHostedCheckoutRequest, $storeId, $payProductId);
         $createHostedCheckoutRequest->setHostedCheckoutSpecificInput($this->specificInputDataBuilder->build($quote));

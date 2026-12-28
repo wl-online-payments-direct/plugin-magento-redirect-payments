@@ -28,12 +28,26 @@ class Config extends PaymentGatewayConfig
     public const DIRECT_DEBIT_RECURRENCE_TYPE = 'payment/worldline_redirect_payment_771/direct_debit_recurrence_type';
     public const DIRECT_DEBIT_SIGNATURE_TYPE = 'payment/worldline_redirect_payment_771/direct_debit_signature_type';
 
-    public const ONEY_PAYMENT_OPTION = 'payment/worldline_redirect_payment_5110/oney3x4x_payment_option';
+    public const ONEY_PRODUCT_IDS = [
+        PaymentProductsDetailsInterface::ONEY_3X_PRODUCT_ID,
+        PaymentProductsDetailsInterface::ONEY_4X_PRODUCT_ID,
+        PaymentProductsDetailsInterface::ONEY_3X_4X_PRODUCT_ID,
+    ];
+
+    /**
+     * Only the Oney products with a fixed number of instalments carry a payment option; Oney 3x-4x does not.
+     */
+    public const ONEY_PAYMENT_OPTION_FIELDS = [
+        PaymentProductsDetailsInterface::ONEY_3X_PRODUCT_ID => 'oney3x_payment_option',
+        PaymentProductsDetailsInterface::ONEY_4X_PRODUCT_ID => 'oney4x_payment_option',
+    ];
 
     public const INTERSOLVE_GIFT_CARDS = 'payment/worldline_redirect_payment_5700/gift_cards';
 
     public const BANK_TRANSFER_MODE = 'payment/worldline_redirect_payment_5408/bank_transfer_mode';
     public const BANK_TRANSFER_DESCRIPTOR = 'payment/worldline_redirect_payment_5408/bank_transfer_descriptor';
+
+    public const CVCO_ADJUSTABLE_AMOUNT = 'payment/worldline_redirect_payment_5412/adjustable_amount';
 
     /**
      * @var ScopeConfigInterface
@@ -115,10 +129,24 @@ class Config extends PaymentGatewayConfig
         );
     }
 
-    public function getOneyPaymentOption(?int $storeId = null): string
+    public function isOneyPaymentProduct(int $payProductId): bool
     {
+        return in_array($payProductId, self::ONEY_PRODUCT_IDS, true);
+    }
+
+    public function hasOneyPaymentOption(int $payProductId): bool
+    {
+        return isset(self::ONEY_PAYMENT_OPTION_FIELDS[$payProductId]);
+    }
+
+    public function getOneyPaymentOption(int $payProductId, ?int $storeId = null): string
+    {
+        if (!$this->hasOneyPaymentOption($payProductId)) {
+            return '';
+        }
+
         return (string) $this->scopeConfig->getValue(
-            self::ONEY_PAYMENT_OPTION,
+            self::REDIRECT_PAYMENT_PATH . $payProductId . '/' . self::ONEY_PAYMENT_OPTION_FIELDS[$payProductId],
             ScopeInterface::SCOPE_STORE,
             $storeId
         );
@@ -157,6 +185,15 @@ class Config extends PaymentGatewayConfig
     {
         return (string) $this->scopeConfig->getValue(
             self::BANK_TRANSFER_DESCRIPTOR,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+    }
+
+    public function isCvcoAdjustableAmount(?int $storeId = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(
+            self::CVCO_ADJUSTABLE_AMOUNT,
             ScopeInterface::SCOPE_STORE,
             $storeId
         );

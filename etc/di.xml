@@ -45,6 +45,7 @@
                 <item name="worldline_redirect_payment_809" xsi:type="string">worldline_redirect_payment_809</item>
                 <item name="worldline_redirect_payment_3012" xsi:type="string">worldline_redirect_payment_3012</item>
                 <item name="worldline_redirect_payment_3124" xsi:type="string">worldline_redirect_payment_3124</item>
+                <item name="worldline_redirect_payment_3204" xsi:type="string">worldline_redirect_payment_3204</item>
                 <item name="worldline_redirect_payment_5404" xsi:type="string">worldline_redirect_payment_5404</item>
                 <item name="worldline_redirect_payment_5405" xsi:type="string">worldline_redirect_payment_5405</item>
                 <item name="worldline_redirect_payment_5406" xsi:type="string">worldline_redirect_payment_5406</item>
@@ -52,6 +53,9 @@
                 <item name="worldline_redirect_payment_5408" xsi:type="string">worldline_redirect_payment_5408</item>
                 <item name="worldline_redirect_payment_5410" xsi:type="string">worldline_redirect_payment_5410</item>
                 <item name="worldline_redirect_payment_5700" xsi:type="string">worldline_redirect_payment_5700</item>
+                <item name="worldline_redirect_payment_5146" xsi:type="string">worldline_redirect_payment_5146</item>
+                <item name="worldline_redirect_payment_5147" xsi:type="string">worldline_redirect_payment_5147</item>
+                <item name="worldline_redirect_payment_5148" xsi:type="string">worldline_redirect_payment_5148</item>
             </argument>
         </arguments>
     </type>
@@ -95,6 +99,7 @@
                 <item name="worldline_redirect_payment_3112" xsi:type="string">worldline_redirect_payment_3112</item>
                 <item name="worldline_redirect_payment_3124" xsi:type="string">worldline_redirect_payment_3124</item>
                 <item name="worldline_redirect_payment_3203" xsi:type="string">worldline_redirect_payment_3203</item>
+                <item name="worldline_redirect_payment_3204" xsi:type="string">worldline_redirect_payment_3204</item>
                 <item name="worldline_redirect_payment_3301" xsi:type="string">worldline_redirect_payment_3301</item>
                 <item name="worldline_redirect_payment_3302" xsi:type="string">worldline_redirect_payment_3302</item>
                 <item name="worldline_redirect_payment_3303" xsi:type="string">worldline_redirect_payment_3303</item>
@@ -104,10 +109,14 @@
                 <item name="worldline_redirect_payment_5001" xsi:type="string">worldline_redirect_payment_5001</item>
                 <item name="worldline_redirect_payment_5100" xsi:type="string">worldline_redirect_payment_5100</item>
                 <item name="worldline_redirect_payment_5110" xsi:type="string">worldline_redirect_payment_5110</item>
+                <item name="worldline_redirect_payment_5146" xsi:type="string">worldline_redirect_payment_5146</item>
+                <item name="worldline_redirect_payment_5147" xsi:type="string">worldline_redirect_payment_5147</item>
+                <item name="worldline_redirect_payment_5148" xsi:type="string">worldline_redirect_payment_5148</item>
                 <item name="worldline_redirect_payment_5125" xsi:type="string">worldline_redirect_payment_5125</item>
                 <item name="worldline_redirect_payment_5300" xsi:type="string">worldline_redirect_payment_5300</item>
                 <item name="worldline_redirect_payment_5402" xsi:type="string">worldline_redirect_payment_5402</item>
                 <item name="worldline_redirect_payment_5403" xsi:type="string">worldline_redirect_payment_5403</item>
+                <item name="worldline_redirect_payment_5412" xsi:type="string">worldline_redirect_payment_5412</item>
                 <item name="worldline_redirect_payment_5406" xsi:type="string">worldline_redirect_payment_5406</item>
                 <item name="worldline_redirect_payment_5407" xsi:type="string">worldline_redirect_payment_5407</item>
                 <item name="worldline_redirect_payment_5908" xsi:type="string">worldline_redirect_payment_5908</item>
@@ -140,6 +149,7 @@
                 <item name="ideal" xsi:type="const">Worldline\PaymentCore\Api\Data\PaymentProductsDetailsInterface::IDEAL_PRODUCT_ID</item>
                 <item name="wechat_pay" xsi:type="const">Worldline\PaymentCore\Api\Data\PaymentProductsDetailsInterface::WECHAT_PAY_PRODUCT_ID</item>
                 <item name="bank_transfer" xsi:type="const">Worldline\PaymentCore\Api\Data\PaymentProductsDetailsInterface::BANK_TRANSFER_PRODUCT_ID</item>
+                <item name="blik" xsi:type="const">Worldline\PaymentCore\Api\Data\PaymentProductsDetailsInterface::BLIK_PRODUCT_ID</item>
             </argument>
         </arguments>
     </type>
@@ -2134,7 +2144,7 @@
     <!-- Oney 3x-4x -->
     <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterOney3x4x\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
         <arguments>
-            <argument name="code" xsi:type="string">worldline_redirect_payment_5110</argument>
+            <argument name="code" xsi:type="string">worldline_redirect_payment_5148</argument>
             <argument name="valueHandlerPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolOney3x4x\Virtual</argument>
             <argument name="validatorPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolOney3x4x\Virtual</argument>
         </arguments>
@@ -2174,10 +2184,154 @@
     </virtualType>
     <virtualType name="Worldline\RedirectPayment\Gateway\ConfigOney3x4x\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
         <arguments>
-            <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5110</argument>
+            <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5148</argument>
         </arguments>
     </virtualType>
     <!-- Oney 3x-4x -->
+
+    <!-- Oney 3x -->
+    <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterOney3x\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
+        <arguments>
+            <argument name="code" xsi:type="string">worldline_redirect_payment_5146</argument>
+            <argument name="valueHandlerPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolOney3x\Virtual</argument>
+            <argument name="validatorPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolOney3x\Virtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolOney3x\Virtual" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CountryValidatorOney3x\Virtual</item>
+                <item name="currency" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorOney3x\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CountryValidatorOney3x\Virtual" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney3x\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorOney3x\Virtual" type="Worldline\PaymentCore\Gateway\Validator\CurrencyValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney3x\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolOney3x\Virtual" type="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPool\Virtual">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="title" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x\Virtual</item>
+                <item name="sort_order" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x\Virtual</item>
+                <item name="min_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x\Virtual</item>
+                <item name="max_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x\Virtual" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney3x\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\ConfigOney3x\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5146</argument>
+        </arguments>
+    </virtualType>
+    <!-- Oney 3x -->
+
+    <!-- Oney 4x -->
+    <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterOney4x\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
+        <arguments>
+            <argument name="code" xsi:type="string">worldline_redirect_payment_5147</argument>
+            <argument name="valueHandlerPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolOney4x\Virtual</argument>
+            <argument name="validatorPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolOney4x\Virtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolOney4x\Virtual" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CountryValidatorOney4x\Virtual</item>
+                <item name="currency" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorOney4x\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CountryValidatorOney4x\Virtual" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney4x\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorOney4x\Virtual" type="Worldline\PaymentCore\Gateway\Validator\CurrencyValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney4x\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolOney4x\Virtual" type="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPool\Virtual">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="title" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney4x\Virtual</item>
+                <item name="sort_order" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney4x\Virtual</item>
+                <item name="min_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney4x\Virtual</item>
+                <item name="max_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney4x\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney4x\Virtual" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney4x\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\ConfigOney4x\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5147</argument>
+        </arguments>
+    </virtualType>
+    <!-- Oney 4x -->
+
+    <!-- Oney 3x-4x legacy (deprecated product 5110), kept only for existing orders -->
+    <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterOney3x4xLegacy\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
+        <arguments>
+            <argument name="code" xsi:type="string">worldline_redirect_payment_5110</argument>
+            <argument name="valueHandlerPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolOney3x4xLegacy\Virtual</argument>
+            <argument name="validatorPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolOney3x4xLegacy\Virtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolOney3x4xLegacy\Virtual" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CountryValidatorOney3x4xLegacy\Virtual</item>
+                <item name="currency" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorOney3x4xLegacy\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CountryValidatorOney3x4xLegacy\Virtual" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney3x4xLegacy\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorOney3x4xLegacy\Virtual" type="Worldline\PaymentCore\Gateway\Validator\CurrencyValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney3x4xLegacy\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolOney3x4xLegacy\Virtual" type="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPool\Virtual">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="title" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x4xLegacy\Virtual</item>
+                <item name="sort_order" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x4xLegacy\Virtual</item>
+                <item name="min_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x4xLegacy\Virtual</item>
+                <item name="max_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x4xLegacy\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerOney3x4xLegacy\Virtual" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigOney3x4xLegacy\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\ConfigOney3x4xLegacy\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5110</argument>
+        </arguments>
+    </virtualType>
+    <!-- Oney 3x-4x legacy (deprecated product 5110), kept only for existing orders -->
 
     <!-- Oney Financement Long -->
     <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterOneyFinancementLong\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
@@ -2275,10 +2429,10 @@
     </virtualType>
     <!-- Mealvouchers -->
 
-    <!-- Cheque Vacances Connect -->
+    <!-- Chèque-Vacances Connect -->
     <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterChequeVacancesConnect\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
         <arguments>
-            <argument name="code" xsi:type="string">worldline_redirect_payment_5403</argument>
+            <argument name="code" xsi:type="string">worldline_redirect_payment_5412</argument>
             <argument name="valueHandlerPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolChequeVacancesConnect\Virtual</argument>
             <argument name="validatorPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolChequeVacancesConnect\Virtual</argument>
         </arguments>
@@ -2318,10 +2472,55 @@
     </virtualType>
     <virtualType name="Worldline\RedirectPayment\Gateway\ConfigChequeVacancesConnect\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
         <arguments>
+            <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5412</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterChequeVacancesConnectLegacy\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
+        <arguments>
+            <argument name="code" xsi:type="string">worldline_redirect_payment_5403</argument>
+            <argument name="valueHandlerPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolChequeVacancesConnectLegacy\Virtual</argument>
+            <argument name="validatorPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolChequeVacancesConnectLegacy\Virtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolChequeVacancesConnectLegacy\Virtual" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CountryValidatorChequeVacancesConnectLegacy\Virtual</item>
+                <item name="currency" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorChequeVacancesConnectLegacy\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CountryValidatorChequeVacancesConnectLegacy\Virtual" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigChequeVacancesConnectLegacy\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorChequeVacancesConnectLegacy\Virtual" type="Worldline\PaymentCore\Gateway\Validator\CurrencyValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigChequeVacancesConnectLegacy\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolChequeVacancesConnectLegacy\Virtual" type="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPool\Virtual">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="title" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerChequeVacancesConnectLegacy\Virtual</item>
+                <item name="sort_order" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerChequeVacancesConnectLegacy\Virtual</item>
+                <item name="min_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerChequeVacancesConnectLegacy\Virtual</item>
+                <item name="max_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerChequeVacancesConnectLegacy\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerChequeVacancesConnectLegacy\Virtual" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigChequeVacancesConnectLegacy\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\ConfigChequeVacancesConnectLegacy\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
             <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5403</argument>
         </arguments>
     </virtualType>
-    <!-- Cheque Vacances Connect -->
+    <!-- Chèque-Vacances Connect -->
 
     <!-- ======================= PLEDG (SOFINCO) REDIRECT PAYMENT METHOD ======================= -->
 
@@ -2484,6 +2683,51 @@
     <virtualType name="Worldline\RedirectPayment\Gateway\ConfigMbWay\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
         <arguments>
             <argument name="methodCode" xsi:type="string">worldline_redirect_payment_5908</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Model\Method\AdapterBlik\Virtual" type="Worldline\RedirectPayment\Model\Method\Adapter\Virtual">
+        <arguments>
+            <argument name="code" xsi:type="string">worldline_redirect_payment_3204</argument>
+            <argument name="valueHandlerPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolBlik\Virtual</argument>
+            <argument name="validatorPool" xsi:type="object">Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolBlik\Virtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\ValidatorPoolBlik\Virtual" type="Magento\Payment\Gateway\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="country" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CountryValidatorBlik\Virtual</item>
+                <item name="currency" xsi:type="string">Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorBlik\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CountryValidatorBlik\Virtual" type="Magento\Payment\Gateway\Validator\CountryValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigBlik\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Validator\CurrencyValidatorBlik\Virtual" type="Worldline\PaymentCore\Gateway\Validator\CurrencyValidator">
+        <arguments>
+            <argument name="config" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigBlik\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPoolBlik\Virtual" type="Worldline\RedirectPayment\Gateway\Config\ValueHandlerPool\Virtual">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="title" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerBlik\Virtual</item>
+                <item name="sort_order" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerBlik\Virtual</item>
+                <item name="min_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerBlik\Virtual</item>
+                <item name="max_order_total" xsi:type="string">Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerBlik\Virtual</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\Config\ConfigValueHandlerBlik\Virtual" type="Magento\Payment\Gateway\Config\ConfigValueHandler">
+        <arguments>
+            <argument name="configInterface" xsi:type="object">Worldline\RedirectPayment\Gateway\ConfigBlik\ConfigVirtual</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Worldline\RedirectPayment\Gateway\ConfigBlik\ConfigVirtual" type="Magento\Payment\Gateway\Config\Config">
+        <arguments>
+            <argument name="methodCode" xsi:type="string">worldline_redirect_payment_3204</argument>
         </arguments>
     </virtualType>
 

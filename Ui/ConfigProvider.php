@@ -187,7 +187,7 @@ class ConfigProvider implements ConfigProviderInterface
     /**
      * Check if customer data is valid (logged in and has email).
      *
-     * Used by Cheque Vacances Connect only. Mealvouchers deliberately does not use this, because
+     * Used by Chèque-Vacances Connect only. Mealvouchers deliberately does not use this, because
      * it is offered to guests as well - see Service\MealvouchersAvailability.
      *
      * @param Quote $quote

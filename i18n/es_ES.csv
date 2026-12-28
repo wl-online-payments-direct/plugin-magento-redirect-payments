@@ -1,4 +1,6 @@
-"Configure your payment option as defined on your Oney 3x4x contract. You can find the value directly from your Oney interface.","Configura tu opción de pago según lo definido en tu contrato Oney 3x4x. Puede encontrar el valor directamente desde su interfaz Oney."
+"Oney 3x payment option","Opción de pago Oney 3x"
+"Oney 4x payment option","Opción de pago Oney 4x"
+"Configure payment option as defined on your Oney contract. You can find the value directly from your Oney interface.","Configure la opción de pago según lo definido en su contrato con Oney. Puede encontrar el valor directamente en su interfaz de Oney."
 "Display payment confirmation page","Mostrar la página de confirmación de pago"
 "By enabling this option, your customers will see the Worldline payment confirmation page","Al habilitar esta opción, sus clientes verán la página de confirmación de pago de Worldline"
 "If enabled, customers will see a dedicated confirmation screen after payment is processed, confirming the payment and providing key details.","Si está habilitado, los clientes verán una pantalla de confirmación dedicada después de procesar el pago, confirmando el pago y proporcionando detalles clave."
@@ -12,3 +14,5 @@
 "Please ensure the mandate signing method is configured correctly if you offer SEPA Direct Debit to your customers; otherwise, transactions may be refused.","Asegúrese de que el método de firma del mandato esté configurado correctamente si ofrece débito directo SEPA a sus clientes; de lo contrario, las transacciones pueden ser rechazadas."
 "Please note that not all signature types are available to every user. Depending on your partner, please choose as follows:<br/>• Worldline: SMS, UNSIGNED, or AIS<br/>• PAYONE: UNSIGNED or TICK_BOX<br/>• ANZ or CAWL: this setting does not apply","Tenga en cuenta que no todos los tipos de firma están disponibles para todos los usuarios. Según su socio, elija lo siguiente:<br/>• Worldline: SMS, UNSIGNED o AIS<br/>• PAYONE: UNSIGNED o TICK_BOX<br/>• ANZ o CAWL: esta configuración no aplica"
 "Pay in installments","Pague en varios plazos"
+"Allow CVCO amount adjustment","Permitir ajuste de importe CVCO"
+"Enable this option if you wish to allow your customers to change, in their CV Connect app, the amount to be paid using Chèque-Vacances Connect","Active esta opción si desea permitir que sus clientes modifiquen, desde su aplicación CV Connect, el importe a pagar mediante Chèque-Vacances Connect."

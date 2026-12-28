@@ -7,7 +7,7 @@
                 <model>Worldline\RedirectPayment\Model\Method\Adapter\Virtual</model>
                 <active>0</active>
                 <!-- `<title>` field value needs for GraphQl queries -->
-                <title>Pay with Worldline Online Payments (Select Solution)</title>
+                <title>Pay with Worldline GoPay (Select Solution)</title>
                 <allow_specific_customer_group>0</allow_specific_customer_group>
                 <debug>0</debug>
                 <payment_action>authorize_capture</payment_action>
@@ -39,7 +39,7 @@
             <worldline_redirect_payment_vault>
                 <model>Worldline\RedirectPayment\Model\Method\Vault\RPVault\Virtual</model>
                 <active>0</active>
-                <title>Stored Cards (Worldline Online Payments)</title>
+                <title>Stored Cards (Worldline GoPay)</title>
                 <group>worldline_group</group>
             </worldline_redirect_payment_vault>
             <worldline_redirect_payment_5405>
@@ -94,6 +94,13 @@
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
             </worldline_redirect_payment_5001>
+            <worldline_redirect_payment_3204>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterBlik\Virtual</model>
+                <title>BLIK</title>
+                <sort_order>62</sort_order>
+                <allowspecific>0</allowspecific>
+                <allow_specific_currency>0</allow_specific_currency>
+            </worldline_redirect_payment_3204>
             <worldline_redirect_payment_130>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterCarteBancaire\Virtual</model>
                 <title>Carte Bancaire</title>
@@ -271,12 +278,17 @@
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
             </worldline_redirect_payment_5402>
-            <worldline_redirect_payment_5403>
+            <worldline_redirect_payment_5412>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterChequeVacancesConnect\Virtual</model>
-                <title>Cheque Vacances Connect</title>
+                <title>Chèque-Vacances Connect</title>
                 <sort_order>250</sort_order>
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
+                <adjustable_amount>1</adjustable_amount>
+            </worldline_redirect_payment_5412>
+            <worldline_redirect_payment_5403>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterChequeVacancesConnectLegacy\Virtual</model>
+                <title>Chèque-Vacances Connect</title>
             </worldline_redirect_payment_5403>
             <worldline_redirect_payment_5500>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterMultibanco\Virtual</model>
@@ -285,13 +297,32 @@
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
             </worldline_redirect_payment_5500>
+            <!-- Deprecated product 5110: kept registered only so that existing orders can be loaded, invoiced and refunded -->
             <worldline_redirect_payment_5110>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterOney3x4xLegacy\Virtual</model>
+                <title>Oney 3x-4x (legacy)</title>
+            </worldline_redirect_payment_5110>
+            <worldline_redirect_payment_5148>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterOney3x4x\Virtual</model>
                 <title>Oney 3x-4x</title>
                 <sort_order>270</sort_order>
                 <allowspecific>0</allowspecific>
                 <allow_specific_currency>0</allow_specific_currency>
-            </worldline_redirect_payment_5110>
+            </worldline_redirect_payment_5148>
+            <worldline_redirect_payment_5146>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterOney3x\Virtual</model>
+                <title>Oney 3x</title>
+                <sort_order>271</sort_order>
+                <allowspecific>0</allowspecific>
+                <allow_specific_currency>0</allow_specific_currency>
+            </worldline_redirect_payment_5146>
+            <worldline_redirect_payment_5147>
+                <model>Worldline\RedirectPayment\Model\Method\AdapterOney4x\Virtual</model>
+                <title>Oney 4x</title>
+                <sort_order>272</sort_order>
+                <allowspecific>0</allowspecific>
+                <allow_specific_currency>0</allow_specific_currency>
+            </worldline_redirect_payment_5147>
             <worldline_redirect_payment_5125>
                 <model>Worldline\RedirectPayment\Model\Method\AdapterOneyFinancementLong\Virtual</model>
                 <title>Oney Financement Long</title>

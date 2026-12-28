@@ -10,7 +10,7 @@ use OnlinePayments\Sdk\Domain\RedirectPaymentMethodSpecificInput;
 use OnlinePayments\Sdk\Domain\RedirectPaymentMethodSpecificInputFactory;
 use OnlinePayments\Sdk\Domain\RedirectPaymentProduct5402SpecificInputFactory;
 use OnlinePayments\Sdk\Domain\RedirectPaymentProduct5408SpecificInputFactory;
-use OnlinePayments\Sdk\Domain\RedirectPaymentProduct5403SpecificInputFactory;
+use OnlinePayments\Sdk\Domain\RedirectPaymentProduct5412SpecificInputFactory;
 use OnlinePayments\Sdk\Domain\RedirectPaymentProduct3112SpecificInputFactory;
 use OnlinePayments\Sdk\Domain\RedirectPaymentProduct5300SpecificInputFactory;
 use Worldline\PaymentCore\Api\Data\PaymentProductsDetailsInterface;
@@ -24,6 +24,18 @@ use Worldline\RedirectPayment\WebApi\RedirectManagement;
 class RedirectPaymentMethodSpecificInputDataBuilder
 {
     public const RP_METHOD_SPECIFIC_INPUT = 'redirect_payment_method_specific_input';
+
+    /**
+     * Products that never require approval, regardless of the authorization mode
+     */
+    private const NO_APPROVAL_PRODUCT_IDS = [
+        PaymentProductsDetailsInterface::MEALVOUCHERS_PRODUCT_ID,
+        PaymentProductsDetailsInterface::PLEDG_PRODUCT_ID,
+        PaymentProductsDetailsInterface::LINXO_CONNECT_PRODUCT_ID,
+        PaymentProductsDetailsInterface::ILLICADO_PRODUCT_ID,
+        PaymentProductsDetailsInterface::IN3_PRODUCT_ID,
+        PaymentProductsDetailsInterface::BLIK_PRODUCT_ID,
+    ];
 
     /**
      * @var Config
@@ -45,10 +57,7 @@ class RedirectPaymentMethodSpecificInputDataBuilder
      */
     private $paymentProduct5408SIFactory;
 
-    /**
-     * @var RedirectPaymentProduct5403SpecificInputFactory
-     */
-    private $paymentProduct5403SIFactory;
+    private $paymentProduct5412SIFactory;
 
     /**
      * @var RedirectPaymentProduct5402SpecificInputFactory
@@ -75,7 +84,7 @@ class RedirectPaymentMethodSpecificInputDataBuilder
         ManagerInterface                               $eventManager,
         RedirectPaymentMethodSpecificInputFactory      $redirectPaymentMethodSpecificInputFactory,
         RedirectPaymentProduct5408SpecificInputFactory $paymentProduct5408SIFactory,
-        RedirectPaymentProduct5403SpecificInputFactory $paymentProduct5403SIFactory,
+        RedirectPaymentProduct5412SpecificInputFactory $paymentProduct5412SIFactory,
         RedirectPaymentProduct5402SpecificInputFactory $paymentProduct5402SIFactory,
         RedirectPaymentProduct3112SpecificInputFactory $paymentProduct3112SIFactory,
         RedirectPaymentProduct5300SpecificInputFactory $paymentProduct5300SIFactory,
@@ -85,7 +94,7 @@ class RedirectPaymentMethodSpecificInputDataBuilder
         $this->eventManager = $eventManager;
         $this->redirectPaymentMethodSpecificInputFactory = $redirectPaymentMethodSpecificInputFactory;
         $this->paymentProduct5408SIFactory = $paymentProduct5408SIFactory;
-        $this->paymentProduct5403SIFactory = $paymentProduct5403SIFactory;
+        $this->paymentProduct5412SIFactory = $paymentProduct5412SIFactory;
         $this->paymentProduct5402SIFactory = $paymentProduct5402SIFactory;
         $this->paymentProduct3112SIFactory = $paymentProduct3112SIFactory;
         $this->paymentProduct5300SIFactory = $paymentProduct5300SIFactory;
@@ -98,21 +107,13 @@ class RedirectPaymentMethodSpecificInputDataBuilder
         /** @var RedirectPaymentMethodSpecificInput $redirectPaymentMethodSpecificInput */
         $redirectPaymentMethodSpecificInput = $this->redirectPaymentMethodSpecificInputFactory->create();
         $payProductId = $quote->getPayment()->getAdditionalInformation(RedirectManagement::PAYMENT_PRODUCT_ID);
-        $authMode = $this->config->getAuthorizationMode();
-        if ($payProductId && ($payProductId === PaymentProductsDetailsInterface::MEALVOUCHERS_PRODUCT_ID
-                || $payProductId === PaymentProductsDetailsInterface::CHEQUE_VACANCES_CONNECT_PRODUCT_ID
-                || $payProductId === PaymentProductsDetailsInterface::PLEDG_PRODUCT_ID
-                || $payProductId === PaymentProductsDetailsInterface::LINXO_CONNECT_PRODUCT_ID
-                || $payProductId === PaymentProductsDetailsInterface::ILLICADO_PRODUCT_ID
-                || $payProductId === PaymentProductsDetailsInterface::IN3_PRODUCT_ID)
-        ) {
+        $authMode = $this->config->getAuthorizationMode($storeId);
+        if ($this->isApprovalNotRequired($payProductId, $storeId)) {
             $redirectPaymentMethodSpecificInput->setRequiresApproval(false);
         } else {
             $redirectPaymentMethodSpecificInput->setRequiresApproval($authMode !== Config::AUTHORIZATION_MODE_SALE);
         }
-        $redirectPaymentMethodSpecificInput->setPaymentOption(
-            $this->config->getOneyPaymentOption($storeId)
-        );
+        $this->applyOneyPaymentOption($redirectPaymentMethodSpecificInput, $payProductId, $storeId);
         if ($payProductId) {
             $redirectPaymentMethodSpecificInput->setPaymentProductId((int)$payProductId);
         }
@@ -121,9 +122,9 @@ class RedirectPaymentMethodSpecificInputDataBuilder
         $paymentProduct5408SI->setInstantPaymentOnly($this->config->getBankTransferMode($storeId));
         $redirectPaymentMethodSpecificInput->setPaymentProduct5408SpecificInput($paymentProduct5408SI);
 
-        $paymentProduct5403SI = $this->paymentProduct5403SIFactory->create();
-        $paymentProduct5403SI->setCompleteRemainingPaymentAmount(true);
-        $redirectPaymentMethodSpecificInput->setPaymentProduct5403SpecificInput($paymentProduct5403SI);
+        $paymentProduct5412SI = $this->paymentProduct5412SIFactory->create();
+        $paymentProduct5412SI->setAdjustableAmount($this->config->isCvcoAdjustableAmount($storeId));
+        $redirectPaymentMethodSpecificInput->setPaymentProduct5412SpecificInput($paymentProduct5412SI);
 
         $paymentProduct5402SI = $this->paymentProduct5402SIFactory->create();
         $paymentProduct5402SI->setCompleteRemainingPaymentAmount(true);
@@ -140,5 +141,45 @@ class RedirectPaymentMethodSpecificInputDataBuilder
         $this->eventManager->dispatch(ConfigProvider::CODE . '_redirect_payment_method_specific_input_builder', $args);
 
         return $redirectPaymentMethodSpecificInput;
+    }
+
+    /**
+     * @param mixed $payProductId raw value from the quote payment additional information
+     * @param int $storeId
+     *
+     * @return bool
+     */
+    private function isApprovalNotRequired($payProductId, int $storeId): bool
+    {
+        if (!$payProductId) {
+            return false;
+        }
+
+        return in_array($payProductId, self::NO_APPROVAL_PRODUCT_IDS, true)
+            || ($payProductId === PaymentProductsDetailsInterface::CHEQUE_VACANCES_CONNECT_PRODUCT_ID
+                && $this->config->isCvcoAdjustableAmount($storeId))
+            || $this->config->isOneyPaymentProduct((int)$payProductId);
+    }
+
+    /**
+     * @param RedirectPaymentMethodSpecificInput $redirectPaymentMethodSpecificInput
+     * @param mixed $payProductId raw value from the quote payment additional information
+     * @param int $storeId
+     *
+     * @return void
+     */
+    private function applyOneyPaymentOption(
+        RedirectPaymentMethodSpecificInput $redirectPaymentMethodSpecificInput,
+        $payProductId,
+        int $storeId
+    ): void {
+        if (!$payProductId || !$this->config->hasOneyPaymentOption((int)$payProductId)) {
+            return;
+        }
+
+        $oneyPaymentOption = $this->config->getOneyPaymentOption((int)$payProductId, $storeId);
+        if ($oneyPaymentOption !== '') {
+            $redirectPaymentMethodSpecificInput->setPaymentOption($oneyPaymentOption);
+        }
     }
 }
